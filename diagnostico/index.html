@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Financeiro · Somase Comigo</title>
+<meta name="description" content="Doze perguntas, menos de cinco minutos: a nota de 0 a 100 da gestão financeira do seu negócio, a leitura de seis áreas e o que resolver primeiro.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Como está a saúde financeira do seu negócio?">
+<meta property="og:description" content="Diagnóstico financeiro gratuito da Somase Comigo, com Maria Angélica Souza Moraes.">
+<meta name="theme-color" content="#eef0ea">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/YoungSerif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/diag.css">
+</head>
+<body class="pg-diag">
+
+<header class="nav" id="topo">
+  <a class="marca" href="../" aria-label="Somase Comigo, voltar ao site">Somase <span>Comigo</span></a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="../#metodo">Método</a>
+    <a href="../#servicos">Serviços</a>
+    <a href="../#sobre">Sobre</a>
+    <a href="../#conversa">Agendar conversa</a>
+  </nav>
+  <button class="abre" id="abre" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main class="dg">
+
+  <!-- 1. abertura -->
+  <section class="dg-etapa" id="inicio">
+    <div class="dg-abre">
+      <div class="dg-abre-txt">
+        <p class="sob">Diagnóstico financeiro gratuito</p>
+        <h1>Como está a saúde financeira do seu negócio?</h1>
+        <p class="lead">Doze perguntas rápidas para descobrir, em menos de cinco minutos, onde o dinheiro da sua empresa está escapando e o que fazer primeiro.</p>
+        <ul class="dg-recebe">
+          <li><b>Nota</b><span>De 0 a 100, a nota geral da sua gestão financeira</span></li>
+          <li><b>Áreas</b><span>Organização, caixa, preço, dívidas, planejamento e sistemas</span></li>
+          <li><b>Plano</b><span>As soluções prioritárias para o seu caso, em ordem</span></li>
+        </ul>
+      </div>
+
+      <form class="dg-ficha" id="fichaForm" novalidate>
+        <p class="dg-ficha-t">Antes de começar</p>
+        <label class="campo">Seu nome
+          <input id="nome" autocomplete="name" placeholder="Como posso te chamar?" required>
+        </label>
+        <label class="campo">Seu WhatsApp
+          <input id="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(15) 99999-9999" required>
+        </label>
+        <label class="campo">Seu e-mail
+          <input id="mail" type="email" autocomplete="email" placeholder="voce@email.com">
+        </label>
+        <label class="campo">Seu segmento
+          <select id="seg">
+            <option value="">Selecione</option>
+            <option>Clínica médica</option>
+            <option>Clínica odontológica</option>
+            <option>Salão de beleza / Estética</option>
+            <option>Comércio</option>
+            <option>Prestação de serviços</option>
+            <option>Indústria</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <p class="erro" id="err" hidden>Preencha o seu nome e um WhatsApp com DDD.</p>
+        <button class="bt bt-p" type="submit">Começar meu diagnóstico</button>
+        <p class="nota">Suas respostas ficam só entre você e a Maria Angélica.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. perguntas -->
+  <section class="dg-etapa" id="quiz" hidden>
+    <div class="dg-q">
+      <div class="dg-prog">
+        <span id="pcount">Pergunta 1 de 12</span>
+        <span id="qarea">Organização</span>
+      </div>
+      <div class="dg-trilho" aria-hidden="true"><i id="pbar"></i></div>
+      <div class="dg-palco" id="palco">
+        <h2 id="qtext"></h2>
+        <div class="dg-ops" id="opts" role="radiogroup"></div>
+      </div>
+      <div class="dg-nav">
+        <button class="bt bt-s" id="back" type="button">Voltar</button>
+        <button class="bt bt-p" id="next" type="button" disabled>Próxima</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. resultado -->
+  <section class="dg-etapa" id="result" hidden>
+    <div class="dg-res">
+      <div class="dg-res-txt">
+        <p class="sob" id="lvl">Atenção</p>
+        <h1 id="rtitle"></h1>
+        <p class="lead" id="rdesc"></p>
+        <div class="dg-envia">
+          <a class="bt bt-p" id="zapbtn" href="#" target="_blank" rel="noopener">Falar com a Maria Angélica no WhatsApp</a>
+          <a class="bt bt-s" id="mailbtn" href="#">Receber por e-mail</a>
+        </div>
+        <button class="dg-refaz" id="redo" type="button">Refazer o diagnóstico</button>
+      </div>
+
+      <div class="dg-recibo" aria-live="polite">
+        <div class="dg-recibo-p" id="recibo"></div>
+      </div>
+    </div>
+
+    <div class="dg-plano">
+      <div class="cab">
+        <p class="sob">Seu plano de ação</p>
+        <h2>O que resolver primeiro</h2>
+        <p class="lead">As áreas em ordem de prioridade, da nota mais baixa para a mais alta, com a solução da Somase para cada uma.</p>
+      </div>
+      <div class="dg-sols" id="sols"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rod">
+  <p class="rod-m">Somase <span>Comigo</span></p>
+  <p>Consultoria Financeira Empresarial · Maria Angélica Souza Moraes</p>
+  <p class="ass">Site por <a href="https://lrgz.com.br">L R G Z</a></p>
+</footer>
+
+<script src="../js/diag.js"></script>
+</body>
+</html>
